@@ -3,105 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <title>Enterprise Login | Astra Zenith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-dark: #0f1115;
+            --surface-dark: #1a1d24;
+            --border-color: #2b303b;
+            --primary-accent: #007aff;
+            --text-main: #e2e4e9;
+            --text-muted: #8b92a5;
+            --danger-color: #ff3b30;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #121212; /* Dark background */
-            margin: 0;
-            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            margin: 0;
+            overflow: hidden;
         }
-        .login-container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
-            width: 300px;
-            position: relative; /* Position relative for absolute positioning of back icon */
-        }
-        h2 {
+
+        .login-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
             text-align: center;
-            color: #FFD700; /* Gold color */
-            margin-bottom: 20px;
-            font-weight: bold;
         }
-        form {
-            display: flex;
-            flex-direction: column;
+
+        .logo {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 24px;
         }
-        label {
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 8px;
-            color: #333;
-            font-weight: bold;
         }
-        input[type="text"],
-        input[type="password"] {
-            padding: 12px;
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            text-align: left;
             margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-            transition: border-color 0.3s;
         }
-        input:focus {
-            border-color: #FFD700; /* Gold color on focus */
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fff;
             outline: none;
+            transition: border-color 0.2s;
         }
-        button {
-            background-color: #FFD700; /* Gold color */
-            color: #121212; /* Dark text */
-            padding: 12px;
+
+        .input-group input:focus {
+            border-color: var(--primary-accent);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--primary-accent);
+            color: #fff;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
+            transition: opacity 0.2s;
+            margin-top: 12px;
         }
-        button:hover {
-            background-color: #FFC107; /* Lighter gold on hover */
+
+        .btn-login:hover {
+            opacity: 0.9;
         }
-        .message {
-            background-color: #f2dede;
-            color: #a94442;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-            border: 1px solid #ebccd1;
-        }
-        .back-icon {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            font-size: 20px;
-            color: black; /* Changed back icon color to black */
-            cursor: pointer;
+
+        .alert-error {
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
         }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <i class="fas fa-arrow-left back-icon" onclick="window.history.back();" aria-hidden="true"></i> <!-- Back icon -->
-        <h2>Admin Login</h2>
-        <p style="text-align: center; color: #333;">Please enter your admin username and password.</p> <!-- Instruction message -->
+    <div class="login-card">
+        <div class="logo">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        <h2>Terminal Access</h2>
+        <p>Authenticate with institutional credentials</p>
+
         {% if messages %}
             {% for message in messages %}
-                <div class="message">{{ message }}</div>
+                <div class="alert-error">{{ message }}</div>
             {% endfor %}
         {% endif %}
+
         <form method="post">
             {% csrf_token %}
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" placeholder="Enter admin username" required>
-            
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter admin password" required>
-            
-            <button type="submit">Login</button>
+            <div class="input-group">
+                <label>Identifier</label>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <label>Security Key</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">Verify Identity</button>
         </form>
     </div>
 </body>

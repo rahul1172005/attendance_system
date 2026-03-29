@@ -3,213 +3,431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-Powered Attendance System</title>
-    <!-- Include Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Astra Zenith | Attendance ERP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Global Styles */
-        body, html {
+        :root {
+            --bg-dark: #0f1115;
+            --surface-dark: #1a1d24;
+            --surface-glass: rgba(26, 29, 36, 0.7);
+            --border-color: #2b303b;
+            --primary-accent: #007aff;
+            --text-main: #e2e4e9;
+            --text-muted: #8b92a5;
+            --success-color: #34c759;
+            --warning-color: #ffcc00;
+            --danger-color: #ff3b30;
+        }
+
+        * {
             margin: 0;
             padding: 0;
-            font-family: 'Arial', sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
         }
-        /* Sidebar Styles */
-        .sidebar {
-            width: 250px;
-            background-color: #1e1e1e;
-            padding: 20px;
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
             height: 100vh;
-            position: fixed;
-            overflow-y: auto;
-            border-right: 1px solid #333;
-            transition: width 0.3s ease;
+            overflow: hidden;
         }
-        .sidebar h2 {
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            color: hwb(59 8% 17%);
-            text-align: center;
-        }
-        .sidebar a {
-            display: flex;
-            align-items: center;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 15px;
-            margin: 5px 0;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .sidebar a:hover {
-            background-color: #333;
-        }
-        .sidebar a i {
-            margin-right: 10px;
-        }
-        /* Main Content Styles */
-        .main-content {
-            margin-left: 250px;
-            padding: 20px;
-            flex-grow: 1;
-        }
-        .hero-section {
+
+        /* Sidebar Styling (Glassmorphism) */
+        .sidebar {
+            width: 260px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: linear-gradient(to bottom right, #0d0d28, #16213e);
-            text-align: center;
-            padding: 60px 20px;
-            border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            padding: 24px 0;
+            z-index: 10;
         }
-        .hero-section h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            color: yellow;
-            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
-        }
-        .hero-section p {
-            font-size: 1.5em;
-            margin-bottom: 40px;
-            opacity: 0.9;
-            line-height: 1.5; /* Add line height */
-            color: #e0e0e0; /* Change text color for better visibility */
-            max-width: 800px; /* Set a max width for readability */
-        }
-        /* Buttons Container */
-        .buttons {
+
+        .brand {
+            padding: 0 24px 32px;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
         }
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            padding: 20px;
-            width: 220px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s, box-shadow 0.3s;
+
+        .brand i {
+            font-size: 24px;
+            color: var(--primary-accent);
         }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+
+        .brand h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
-        .card i {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            color: yellow;
+
+        .nav-section {
+            padding: 0 16px;
+            flex: 1;
         }
-        .card p {
-            font-size: 1.2em;
-            margin: 0;
-            font-weight: bold; /* Make text bold */
-            line-height: 1.5; /* Add line height */
-            color: #e0e0e0; /* Change text color for better visibility */
+
+        .nav-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 16px 8px 8px;
+            font-weight: 600;
         }
-        /* Footer Styles */
-        footer {
-            background-color: #1e1e1e;
-            text-align: center;
-            padding: 20px;
-            font-size: 0.9em;
-            border-top: 1px solid #333;
-            margin-top: auto;
-        }
-        footer a {
-            color: #50e3c2;
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
             text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
         }
-        footer a:hover {
-            text-decoration: underline;
+
+        .nav-link i {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            width: 20px;
+            text-align: center;
+            transition: color 0.2s ease;
         }
-        /* Responsive Styles */
-        @media only screen and (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
-            .main-content {
-                margin-left: 0;
-            }
-            .hero-section h1 {
-                font-size: 2.5em;
-            }
-            .hero-section p {
-                font-size: 1.2em;
-            }
-            .card {
-                width: 180px;
-                padding: 15px;
-            }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
         }
-        @media only screen and (max-width: 480px) {
-            .hero-section h1 {
-                font-size: 2.2em;
-            }
-            .hero-section p {
-                font-size: 1em;
-            }
-            .buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            .card {
-                width: 100%;
-                margin-bottom: 10px;
-            }
+
+        .nav-link:hover i, .nav-link.active i {
+            color: var(--primary-accent);
         }
+
+        /* Main Content Container */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 72px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dashboard Overview */
+        .dashboard-container {
+            padding: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .kpi-title {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .icon-blue { background: rgba(0, 122, 255, 0.1); color: var(--primary-accent); }
+        .icon-green { background: rgba(52, 199, 89, 0.1); color: var(--success-color); }
+        .icon-orange { background: rgba(255, 204, 0, 0.1); color: var(--warning-color); }
+        .icon-red { background: rgba(255, 59, 48, 0.1); color: var(--danger-color); }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        /* Quick Actions Grid */
+        .section-header {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .action-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            border-color: var(--text-muted);
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .action-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .action-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .btn-logout {
+            color: var(--danger-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
     </style>
 </head>
 <body>
+    <!-- Sidebar -->
     <div class="sidebar">
-        <h2>AI Dashboard</h2>
-        <a href="{% url 'capture_student' %}"><i class="fas fa-user-plus"></i> Student Registration</a>
-        <a href="{% url 'student-list' %}"><i class="fas fa-user-friends"></i> View / Authorize Students</a>
-        <a href="{% url 'capture_and_recognize' %}"><i class="fas fa-camera"></i> Mark Attendance</a>
-        <a href="{% url 'student_attendance_list' %}"><i class="fas fa-list"></i> Attendance Details</a>
-        <a href="{% url 'camera_config_create' %}"><i class="fas fa-cog"></i> Camera Configuration</a>
+        <div class="brand">
+            <i class="fas fa-layer-group"></i>
+            <h2>Astra Zenith</h2>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-label">Core Modules</div>
+            <a href="{% url 'home' %}" class="nav-link active">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="{% url 'student_attendance_list' %}" class="nav-link">
+                <i class="fas fa-clipboard-list"></i> Attendance Logs
+            </a>
+            
+            <div class="nav-label">Operations</div>
+            <a href="{% url 'capture_and_recognize' %}" class="nav-link">
+                <i class="fas fa-camera"></i> AI Recognition
+            </a>
+            <a href="{% url 'capture_student' %}" class="nav-link">
+                <i class="fas fa-user-plus"></i> Enrollment
+            </a>
+            
+            <div class="nav-label">Administration</div>
+            <a href="{% url 'student-list' %}" class="nav-link">
+                <i class="fas fa-users-cog"></i> Entity Authority
+            </a>
+            <a href="{% url 'camera_config_list' %}" class="nav-link">
+                <i class="fas fa-video"></i> Camera Config
+            </a>
+        </div>
     </div>
+
+    <!-- Main Content -->
     <div class="main-content">
-        <div class="hero-section">
-            <h1>AI-Powered Face Recognition Attendance</h1>
-            <p>Register students, manage attendance, and integrate AI for seamless recognition.</p>
-            <div class="buttons">
-                <div class="card">
-                    <a href="{% url 'capture_student' %}"><i class="fas fa-user-plus"></i></a>
-                    <p>Register Students</p>
+        <div class="topbar">
+            <div class="topbar-title">Institutional Overview</div>
+            <div class="user-profile">
+                {% if user.is_authenticated %}
+                <span>{{ user.username|upper }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt"></i></a>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-link" style="padding: 0;"><i class="fas fa-sign-in-alt"></i> Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Entities</span>
+                        <div class="kpi-icon icon-blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value">{{ total_students|default:"0" }}</div>
                 </div>
-                <div class="card">
-                    <a href="{% url 'student-list' %}"><i class="fas fa-user-friends"></i></a>
-                    <p>Authorize Students</p>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Present Today</span>
+                        <div class="kpi-icon icon-green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value">{{ present_today|default:"0" }}</div>
                 </div>
-                <div class="card">
-                    <a href="{% url 'capture_and_recognize' %}"><i class="fas fa-camera"></i></a>
-                    <p>Mark Attendance</p>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Pending Auth</span>
+                        <div class="kpi-icon icon-orange">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value">{{ pending_auth|default:"0" }}</div>
                 </div>
-                <div class="card">
-                    <a href="{% url 'student_attendance_list' %}"><i class="fas fa-list"></i></a>
-                    <p>View Attendance</p>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Active Feeds</span>
+                        <div class="kpi-icon icon-red">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value">{{ active_cameras|default:"0" }}</div>
                 </div>
-                <div class="card">
-                    <a href="{% url 'camera_config_create' %}"><i class="fas fa-cog"></i></a>
-                    <p>Configure Camera</p>
-                </div>
+            </div>
+
+            <div class="section-header">Operational Workflows</div>
+            <div class="actions-grid">
+                <a href="{% url 'capture_and_recognize' %}" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Initialize Recognition</h3>
+                        <p>Launch multi-camera facial tracking loop.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'student_attendance_list' %}" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Audit Logs</h3>
+                        <p>Review and filter real-time attendance checkpoints.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'capture_student' %}" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-id-badge"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Enroll Entity</h3>
+                        <p>Capture facial biometrics for new subjects.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'student-list' %}" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Compliance Control</h3>
+                        <p>Authorize or reject pending biometric profiles.</p>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
-    <footer>
-        <p>Developed by ApyCoder | <a href="https://apycoder.com">Visit our website</a></p>
-    </footer>
 </body>
 </html>

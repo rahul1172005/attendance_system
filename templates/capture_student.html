@@ -1,184 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <title>Enroll Entity | Astra Zenith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-dark: #0f1115;
+            --surface-dark: #1a1d24;
+            --border-color: #2b303b;
+            --primary-accent: #007aff;
+            --text-main: #e2e4e9;
+            --text-muted: #8b92a5;
+        }
+
         body {
-            background-color: #f0f2f5;
-            font-family: 'Arial', sans-serif;
-            color: #343a40;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
         }
 
-        .container {
-            margin-top: 50px;
-            max-width: 600px;
+        .enroll-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
-        .card {
-            border: none;
-            border-radius: 1.5rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
         }
 
-        h2 {
-            margin-bottom: 20px;
-            font-size: 2rem;
-            font-weight: bold;
-            color: #28a745;
+        .header i {
+            font-size: 48px;
+            color: var(--primary-accent);
+            margin-bottom: 16px;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 2px solid var(--border-color);
+            position: relative;
         }
 
         video {
             width: 100%;
-            height: auto;
-            border-radius: 1rem;
-            border: 5px solid #28a745;
-            max-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .input-group {
             margin-bottom: 20px;
         }
 
-        .image-preview {
-            display: none;
-            margin-top: 15px;
-            border-radius: 1rem;
-            border: 1px solid #ced4da;
-            max-width: 100%;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .btn-success {
-            background-color: #28a745;
+        .input-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-accent);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-accent);
+            color: #fff;
             border: none;
-            transition: background-color 0.3s;
-        }
-
-        .btn-success:hover {
-            background-color: #218838;
-        }
-
-        .form-group label {
-            font-weight: bold;
-        }
-
-        .social-icons {
-            margin-top: 20px;
-        }
-
-        .social-icons i {
-            font-size: 1.5rem;
-            margin: 0 10px;
-            color: #6c757d;
-        }
-
-        .social-icons i:hover {
-            color: #28a745;
-            transition: color 0.3s;
-        }
-
-        .back-button {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            color: #28a745;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 12px;
         }
 
-        .back-button i {
-            margin-right: 5px;
+        .btn-submit:hover {
+            opacity: 0.9;
         }
 
-        .back-button:hover {
-            color: #218838;
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #fff;
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="card shadow">
-            <div class="card-body text-center">
-                <h2 class="card-title">Student Registration</h2>
-                <video id="video" autoplay></video>
-                <form id="registrationForm" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <div class="form-group">
-                        <label for="name">Name:</label>
-                        <input type="text" class="form-control" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email:</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone_number">Phone Number:</label>
-                        <input type="text" class="form-control" id="phone_number" name="phone_number" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="student_class">Class:</label>
-                        <input type="text" class="form-control" id="student_class" name="student_class" required>
-                    </div>
-
-                    <canvas id="canvas" width="640" height="480" style="display: none;"></canvas>
-                    <input type="hidden" id="image_data" name="image_data">
-                    <img id="imagePreview" class="image-preview" src="" alt="Captured Image Preview" />
-                    <div class="form-group text-center">
-                        <button type="submit" class="btn btn-success" id="submitBtn">Submit Registration</button>
-                    </div>
-                    <div class="back-button" onclick="location.href='{% url 'home' %}'">
-                        <i class="fas fa-home"></i> Back to Home
-                    </div>
-                </form>
-                <div class="social-icons">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
+    <div class="enroll-card">
+        <div class="header">
+            <i class="fas fa-id-badge"></i>
+            <h2>Enroll New Entity</h2>
         </div>
+
+        <div class="video-container">
+            <video id="video" autoplay muted></video>
+        </div>
+
+        <form id="registrationForm" method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" name="phone_number" required>
+            </div>
+            <div class="input-group">
+                <label>Operational Class</label>
+                <input type="text" name="student_class" required>
+            </div>
+
+            <input type="hidden" id="image_data" name="image_data">
+            <button type="submit" class="btn-submit">Capture & Finalize Enrollment</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-link">
+            <i class="fas fa-chevron-left"></i> Return to Terminal
+        </a>
     </div>
+
+    <canvas id="canvas" width="640" height="480" style="display: none;"></canvas>
 
     <script>
         const video = document.getElementById('video');
         const canvas = document.getElementById('canvas');
         const imageDataInput = document.getElementById('image_data');
         const registrationForm = document.getElementById('registrationForm');
-        const imagePreview = document.getElementById('imagePreview');
 
-        // Access the webcam
         navigator.mediaDevices.getUserMedia({ video: true })
-            .then(stream => {
-                video.srcObject = stream;
-                video.play();
-            })
-            .catch(err => {
-                console.error("Error accessing the camera: ", err);
-            });
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => console.error(err));
 
-        // Capture the image when the form is submitted
-        registrationForm.addEventListener('submit', (event) => {
-            event.preventDefault();
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
             canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-            const dataURL = canvas.toDataURL('image/jpeg');
-            imageDataInput.value = dataURL;
-
-            // Show the captured image preview
-            imagePreview.src = dataURL;
-            imagePreview.style.display = 'block';
-
-            // Submit the form programmatically
+            imageDataInput.value = canvas.toDataURL('image/jpeg');
             registrationForm.submit();
         });
     </script>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
 </body>
-
 </html>

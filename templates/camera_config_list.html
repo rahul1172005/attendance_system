@@ -3,149 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camera Configurations List</title>
-
-    <!-- Google Fonts for nice typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- CSS for styling the table and layout -->
+    <title>Saved Configs | Astra Zenith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-dark: #0f1115;
+            --surface-dark: #1a1d24;
+            --border-color: #2b303b;
+            --primary-accent: #007aff;
+            --text-main: #e2e4e9;
+            --text-muted: #8b92a5;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            color: #FFD700; /* Yellow text */
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; /* Align items to the top */
-            height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             margin: 0;
-            padding: 20px;
-            background-color: #000000; /* Black background */
+            padding: 32px;
         }
 
         .container {
-            width: 100%;
             max-width: 900px;
-            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent black background */
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .btn-add {
+            background: var(--primary-accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .config-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
         }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 2.5rem;
-            color: #FFD700; /* Yellow text */
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        .config-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: #1a1a1a; /* Dark background for the table */
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            overflow: hidden;
+        .config-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
-        thead {
-            background-color: #6c757d; /* Grey header */
+        .config-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .btn-action:hover {
             color: #fff;
         }
 
-        th, td {
-            padding: 16px;
-            text-align: left;
-        }
-
-        th {
-            font-weight: 600;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        td {
-            font-weight: 400;
-            border-bottom: 1px solid #333;
-            color: #FFD700; /* Yellow text */
-        }
-
-        .create-new-btn, .back-home-btn {
-            display: inline-block;
-            margin: 20px 0;
-            padding: 12px 20px;
-            background-color: #FFD700; /* Yellow button */
-            color: #000; /* Black text for contrast */
-            text-align: center;
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 1.1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s ease;
-        }
-
-        .create-new-btn:hover {
-            background-color: #FFC107; /* Darker yellow on hover */
-        }
-
-        .back-home-btn {
-            background-color: #FFD700; /* Same yellow button */
-        }
-
-        .back-home-btn:hover {
-            background-color: #FFC107; /* Darker yellow on hover */
-        }
-
-        /* Responsive design */
-        @media (max-width: 600px) {
-            table {
-                font-size: 0.9rem;
-            }
-
-            th, td {
-                padding: 10px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
+            margin-bottom: 24px;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <h1>Saved Camera Configurations</h1>
+        <a href="{% url 'home' %}" class="back-link"><i class="fas fa-arrow-left"></i> Dashboard</a>
+        
+        <div class="header">
+            <h1>Camera Configurations</h1>
+            <a href="{% url 'camera_config_create' %}" class="btn-add">Add Configuration</a>
+        </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Camera Source</th>
-                    <th>Threshold</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for config in configs %}
-                <tr>
-                    <td>{{ config.name }}</td>
-                    <td>{{ config.camera_source }}</td>
-                    <td>{{ config.threshold }}</td>
-                    <td>
-                        <a href="{% url 'camera_config_update' config.id %}" style="color: #FFD700;">Edit</a> |
-                        <a href="{% url 'camera_config_delete' config.id %}" style="color: #FFD700;">Delete</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <a href="{% url 'camera_config_create' %}" class="create-new-btn">Create New Configuration</a>
-        <a href="{% url 'home' %}" class="back-home-btn">Back to Home</a> <!-- New Back to Home button -->
+        {% for config in configs %}
+        <div class="config-card">
+            <div class="config-info">
+                <h3>{{ config.name }}</h3>
+                <p>Source: {{ config.camera_source }} | Sensitivity: {{ config.threshold }}</p>
+            </div>
+            <div class="config-actions">
+                <a href="{% url 'camera_config_update' config.id %}" class="btn-action"><i class="fas fa-edit"></i></a>
+                <a href="{% url 'camera_config_delete' config.id %}" class="btn-action"><i class="fas fa-trash"></i></a>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align:center; padding: 48px; color: var(--text-muted);">
+            No camera configurations established.
+        </div>
+        {% endfor %}
     </div>
-
 </body>
 </html>

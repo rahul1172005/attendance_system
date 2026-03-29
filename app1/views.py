@@ -283,7 +283,19 @@ def student_attendance_list(request):
 
 
 def home(request):
-    return render(request, 'home.html')
+    total_students = Student.objects.count()
+    today = timezone.now().date()
+    present_today = Attendance.objects.filter(date=today, check_in_time__isnull=False).count()
+    pending_auth = Student.objects.filter(authorized=False).count()
+    active_cameras = CameraConfiguration.objects.count()
+
+    context = {
+        'total_students': total_students,
+        'present_today': present_today,
+        'pending_auth': pending_auth,
+        'active_cameras': active_cameras
+    }
+    return render(request, 'home.html', context)
 
 
 # Custom user pass test for admin access
